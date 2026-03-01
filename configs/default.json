@@ -1,0 +1,45 @@
+{
+  "lucy": {
+    "gatewayUrl": "http://localhost:8000",
+    "agentId": "openclaw_agent",
+    "strictMode": true,
+    "timeout": 30000
+  },
+  "feishu": {
+    "enabled": true,
+    "appId": "",
+    "appSecret": "",
+    "chairmanUserId": ""
+  },
+  "hooks": {
+    "onMessageReceived": {
+      "enabled": true,
+      "injectMemories": true
+    },
+    "beforeAgentRun": {
+      "enabled": true,
+      "deepThinking": true,
+      "securityAudit": true
+    },
+    "onToolCall": {
+      "enabled": true,
+      "blockHighRisk": true,
+      "requireApproval": true
+    },
+    "beforeMessageSend": {
+      "enabled": true,
+      "reviewResponses": true
+    }
+  },
+  "highRiskTools": [
+    "bash",
+    "process",
+    "exec",
+    "delete",
+    "write",
+    "edit",
+    "browser",
+    "node",
+    "cron"
+  ]
+}
